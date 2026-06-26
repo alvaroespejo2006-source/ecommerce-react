@@ -1,24 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { UserProvider }  from "./context/UserContext";
+import { CartProvider }  from "./context/CartContext";
+import Navbar from "./components/Navbar";
+import Home   from "./components/Home";
+import Cart   from "./components/Cart";
 
 function App() {
+  const [page, setPage] = useState("home");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <UserProvider>
+      <CartProvider>
+        <Navbar setPage={setPage} />
+        {page === "home" ? <Home /> : <Cart />}
+      </CartProvider>
+    </UserProvider>
   );
 }
 
